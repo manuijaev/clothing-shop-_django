@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Shop</title>
+
+    <!-- CSS -->
+    {% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+    <header>
+        <h1>Clothing Shop</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Kids</a>
+        </nav>
+    </header>
+
+    <section class="container">
+      {% for item in clothing_items %}
+<div class="card">
+    {% if item.image %}
+        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+    {% else %}
+        <img src="{% static 'images/default.jpg' %}" alt="No image">
+    {% endif %}
+    <h2>{{ item.name }}</h2>
+    <p class="description">Description:{{ item.description }}</p>
+    <p class="price">Price:ksh{{ item.price }}</p>
+    <p class = "size">Size:{{ item.cloth_size }}</p>
+</div>
+{% endfor %}
+
+    </section>
+
+</body>
+</html>
+
